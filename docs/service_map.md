@@ -267,7 +267,7 @@ sequenceDiagram
   participant EB as Edge Bridge Service
   participant Page as 観測ページ（推論デバイス）
 
-  Staff->>BFF: ESP カメラを登録（イベント、表示名、紐づけ先）
+  Staff->>BFF: ESP カメラを登録（イベント、表示名、紐づけ先の観測ページ）
   BFF->>Obs: RegisterEdgeDevice（kind=CAMERA）
   Obs-->>BFF: edge_device_id、登録状態
   Staff->>ESP: Web Serial で状態を問い合わせ
