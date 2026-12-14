@@ -89,7 +89,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | `tolo.observation.v1.StatusQueryService` | GetEventOverview | 公開（スタッフアプリ） |
 | 〃 | 〃 | GetGuestSnapshot | 内部オンリー（Guest Service の復旧 pull） |
 | 〃 | `tolo.observation.v1.ObservationSettingsService` | 全 RPC（GetObservationSettings、UpdateObservationSettings） | 公開（管理 UI） |
-| Operation | `tolo.operation.v1.StaffCommunicationService` | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo | 公開（スタッフアプリ） |
+| Operation | `tolo.operation.v1.StaffCommunicationService` | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport | 公開（スタッフアプリ） |
 | 〃 | 〃 | ListStaffMessages | 公開（スタッフアプリ）＋内部（Guest Service の復旧 pull） |
 | 〃 | `tolo.operation.v1.OperationControlService` | 全 RPC（DirectReassignment、ApplyReassignment、ListReassignments） | 公開（スタッフアプリ、ListReassignments は管理 UI も） |
 | 〃 | `tolo.operation.v1.DeliveryCoordinationService` | UpdateConnectionState | 公開（スタッフアプリ） |
@@ -270,7 +270,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 | Observation | OperateGate、UpdateObservationPointConfig、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue | events.operate |
 | Observation | ReportMeasurements、Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | events.report |
 | Observation | ListEdgeDevices、GetEventOverview、GetObservationSettings | events.read |
-| Operation | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、DirectReassignment、ApplyReassignment | events.operate |
+| Operation | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport、DirectReassignment、ApplyReassignment | events.operate |
 | Operation | ListStaffMessages、ListReassignments、GetHistoryDigest、UpdateConnectionState | events.read |
 | Realtime | FetchDeliveries、IssueFirestoreToken | events.read |
 | Guest Service | UpdateGuestSettings | events.manage |
