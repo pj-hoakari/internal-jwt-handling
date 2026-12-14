@@ -80,6 +80,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | 〃 | AcceptTenantInvitation | 公開（管理 UI。registration） |
 | 〃 | 〃 | AddTenantMember | 内部オンリー |
 | Graph Authoring | `tolo.graph.v1.GraphAuthoringService` | SaveGraph、MapObservationPoint、AddQrLocation、UpdateQrLocation、RemoveQrLocation、SaveGuideMapLayout、GetGraph、PublishRevision | 公開（管理 UI） |
+| 〃 | 〃 | GetPublishedGraph | 公開（スタッフアプリ） |
 | 〃 | `tolo.graph.v1.GraphSupplyService` | 全 RPC（GetCurrentRevision、GetObservationPointMappings、GetDisplayNames、GetGatePoints、GetQrLocations、GetGuideMapLayout） | 内部オンリー（Observation・Guest Service） |
 | Observation | `tolo.observation.v1.MeasurementIngestService` | ReportMeasurements | 公開（観測ページ端末）＋内部（Guest Service の QR 計上由来） |
 | 〃 | `tolo.observation.v1.EdgeDeviceService` | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、ListEdgeDevices | 公開（管理 UI、ListEdgeDevices はスタッフアプリも） |
@@ -265,7 +266,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 | サービス | RPC | scope |
 |---|---|---|
 | Graph Authoring | SaveGraph、MapObservationPoint、AddQrLocation／UpdateQrLocation／RemoveQrLocation、PublishRevision | events.manage |
-| Graph Authoring | GetGraph | events.read |
+| Graph Authoring | GetGraph、GetPublishedGraph | events.read |
 | Observation | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、UpdateObservationSettings | events.manage |
 | Observation | OperateGate、UpdateObservationPointConfig、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue | events.operate |
 | Observation | ReportMeasurements、Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | events.report |
