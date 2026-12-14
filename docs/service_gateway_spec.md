@@ -74,7 +74,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | Tenant Management | `tolo.tenant.v1.TenantService` | StartTenantRegistration | 公開（管理 UI。未認証） |
 | 〃 | 〃 | ClaimTenantOwnership | 公開（管理 UI。registration） |
 | 〃 | 〃 | ResolveTenantSubdomain | 公開（管理 UI・ゲスト。未認証） |
-| 〃 | 〃 | ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、ListEvents | 公開（管理 UI、ListEvents はスタッフアプリも） |
+| 〃 | 〃 | ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、UpdateEvent、ListEvents | 公開（管理 UI、ListEvents はスタッフアプリも） |
 | 〃 | 〃 | GetEvent | 内部オンリー（Graph Authoring の参照整合） |
 | 〃 | `tolo.relation.v1.RelationAdminService` | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole、ListMemberships | 公開（管理 UI、ListMemberships はスタッフアプリも。関係参照は Tenant Management が実装） |
 | 〃 | 〃 | AcceptTenantInvitation | 公開（管理 UI。registration） |
@@ -92,7 +92,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | `tolo.observation.v1.ObservationSettingsService` | 全 RPC（GetObservationSettings、UpdateObservationSettings） | 公開（管理 UI） |
 | Operation | `tolo.operation.v1.StaffCommunicationService` | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport | 公開（スタッフアプリ） |
 | 〃 | 〃 | ListStaffMessages | 公開（スタッフアプリ）＋内部（Guest Service の復旧 pull） |
-| 〃 | `tolo.operation.v1.OperationControlService` | 全 RPC（DirectReassignment、ApplyReassignment、ListReassignments） | 公開（スタッフアプリ、ListReassignments は管理 UI も） |
+| 〃 | `tolo.operation.v1.OperationControlService` | 全 RPC（DirectReassignment、AcknowledgeReassignment、ArriveReassignment、ListReassignments） | 公開（スタッフアプリ、ListReassignments は管理 UI も） |
 | 〃 | `tolo.operation.v1.DeliveryCoordinationService` | UpdateConnectionState | 公開（スタッフアプリ） |
 | 〃 | 〃 | RequestProposalDelivery、RecordFeedbackValues | 内部オンリー（Observation） |
 | 〃 | `tolo.operation.v1.DigestService` | GetHistoryDigest | 公開（スタッフアプリ） |
@@ -271,7 +271,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 | Observation | OperateGate、UpdateObservationPointConfig、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue | events.operate |
 | Observation | ReportMeasurements、Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | events.report |
 | Observation | ListEdgeDevices、GetEventOverview、GetObservationSettings | events.read |
-| Operation | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport、DirectReassignment、ApplyReassignment | events.operate |
+| Operation | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport、DirectReassignment、AcknowledgeReassignment、ArriveReassignment | events.operate |
 | Operation | ListStaffMessages、ListReassignments、GetHistoryDigest、UpdateConnectionState | events.read |
 | Realtime | FetchDeliveries、IssueFirestoreToken | events.read |
 | Guest Service | UpdateGuestSettings | events.manage |
@@ -282,7 +282,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 | サービス | RPC | scope |
 |---|---|---|
 | Tenant Management | ChangeTenantContract、ArchiveTenant | tenant.write |
-| Tenant Management | CreateEvent、TransitionEventStatus | events.manage |
+| Tenant Management | CreateEvent、TransitionEventStatus、UpdateEvent | events.manage |
 | Tenant Management | ListEvents | events.read |
 | Tenant Management（RelationAdminService） | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole | tenant.write |
 | Tenant Management（RelationAdminService） | ListMemberships | tenant.read |
