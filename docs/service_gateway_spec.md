@@ -76,13 +76,13 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | 〃 | ResolveTenantSubdomain | 公開（管理 UI・ゲスト。未認証） |
 | 〃 | 〃 | ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、ListEvents | 公開（管理 UI、ListEvents はスタッフアプリも） |
 | 〃 | 〃 | GetEvent | 内部オンリー（Graph Authoring の参照整合） |
-| 〃 | `tolo.relation.v1.RelationAdminService` | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole、ListMemberships | 公開（管理 UI。関係参照は Tenant Management が実装） |
+| 〃 | `tolo.relation.v1.RelationAdminService` | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole、ListMemberships | 公開（管理 UI、ListMemberships はスタッフアプリも。関係参照は Tenant Management が実装） |
 | 〃 | 〃 | AcceptTenantInvitation | 公開（管理 UI。registration） |
 | 〃 | 〃 | AddTenantMember | 内部オンリー |
 | Graph Authoring | `tolo.graph.v1.GraphAuthoringService` | SaveGraph、MapObservationPoint、AddQrLocation、UpdateQrLocation、RemoveQrLocation、SaveGuideMapLayout、GetGraph、PublishRevision | 公開（管理 UI） |
 | 〃 | `tolo.graph.v1.GraphSupplyService` | 全 RPC（GetCurrentRevision、GetObservationPointMappings、GetDisplayNames、GetGatePoints、GetQrLocations、GetGuideMapLayout） | 内部オンリー（Observation・Guest Service） |
 | Observation | `tolo.observation.v1.MeasurementIngestService` | ReportMeasurements | 公開（観測ページ端末）＋内部（Guest Service の QR 計上由来） |
-| 〃 | `tolo.observation.v1.EdgeDeviceService` | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、ListEdgeDevices | 公開（管理 UI） |
+| 〃 | `tolo.observation.v1.EdgeDeviceService` | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、ListEdgeDevices | 公開（管理 UI、ListEdgeDevices はスタッフアプリも） |
 | 〃 | 〃 | Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | 公開（観測ページ端末） |
 | 〃 | 〃 | UpdateObservationPointConfig | 公開（スタッフアプリ） |
 | 〃 | `tolo.observation.v1.ManualInterventionService` | 全 RPC（OperateGate、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue） | 公開（スタッフアプリ） |
