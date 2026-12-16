@@ -86,8 +86,8 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | `tolo.observation.v1.EdgeDeviceService` | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、ListEdgeDevices | 公開（管理 UI、ListEdgeDevices はスタッフアプリも） |
 | 〃 | 〃 | Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | 公開（観測ページ端末） |
 | 〃 | 〃 | UpdateObservationPointConfig | 公開（スタッフアプリ） |
-| 〃 | `tolo.observation.v1.ManualInterventionService` | 全 RPC（OperateGate、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection） | 公開（スタッフアプリ） |
-| 〃 | `tolo.observation.v1.StatusQueryService` | GetEventOverview | 公開（スタッフアプリ） |
+| 〃 | `tolo.observation.v1.ManualInterventionService` | 全 RPC（OperateGate、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection） | 公開（スタッフアプリ、ToggleDangerFlag と SetRouteDirection は管理 UI も） |
+| 〃 | `tolo.observation.v1.StatusQueryService` | GetEventOverview | 公開（スタッフアプリ、管理 UI） |
 | 〃 | 〃 | GetGuestSnapshot | 内部オンリー（Guest Service の復旧 pull） |
 | 〃 | `tolo.observation.v1.ObservationSettingsService` | 全 RPC（GetObservationSettings、UpdateObservationSettings） | 公開（管理 UI） |
 | Operation | `tolo.operation.v1.StaffCommunicationService` | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport | 公開（スタッフアプリ） |
