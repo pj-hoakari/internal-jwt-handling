@@ -114,6 +114,10 @@ func (g *Generator) KeyID() string {
 
 // Generate mints one internal JWT. config.KeyID is ignored in favour of the generator's key.
 func (g *Generator) Generate(config Config) (Output, error) {
+	return g.generate(context.Background(), config)
+}
+
+func (g *Generator) generate(ctx context.Context, config Config) (Output, error) {
 	if config.OriginSub != "" && config.TokenUse != internaljwt.TokenUseService {
 		return Output{}, ErrOriginSubForbidden
 	}
@@ -131,8 +135,6 @@ func (g *Generator) Generate(config Config) (Output, error) {
 	if err != nil {
 		return Output{}, err
 	}
-
-	ctx := context.Background()
 
 	issued, err := g.issue(ctx, iss, config, ttl)
 	if err != nil {
