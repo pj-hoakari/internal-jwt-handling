@@ -37,6 +37,10 @@ go run ./cmd/jwtgen \
 
 フラグの一覧は `go run ./cmd/jwtgen -h` で表示する
 
+各サービスの開発用サーバー（`cmd/mockdeps`）には、`jwtgen.NewServeMux` を組み込む  
+返る `http.ServeMux` は `GET /.well-known/jwks.json` で JWKS を配信し、`POST /token` でその JWKS で検証できるトークンを発行する。リクエストで省いた項目には、引数の `Config` の値を使う  
+依存先のモックは、同じ `ServeMux` に足す
+
 ## 開発
 
 ```bash
