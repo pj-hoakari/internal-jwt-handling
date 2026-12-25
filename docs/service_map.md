@@ -89,6 +89,7 @@ flowchart LR
   GS -- "復旧 pull（メッセージ）" --> OP
   GS -- "表示名・QR 設置箇所" --> GA
   GA -- "参照整合（GetEvent）" --> TM
+  GS -- "イベント名（GetEvent）" --> TM
   Auth -. "所属・ロール参照（内部 I/F。仕様対象外）" .- TM
 
   %% PubSub（情報更新 push）
