@@ -75,7 +75,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | 〃 | ClaimTenantOwnership | 公開（管理 UI。registration） |
 | 〃 | 〃 | ResolveTenantSubdomain | 公開（管理 UI・ゲスト。未認証） |
 | 〃 | 〃 | GetTenant、ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、UpdateEvent、ListEvents | 公開（管理 UI、GetTenant と ListEvents はスタッフアプリも） |
-| 〃 | 〃 | GetEvent | 内部オンリー（Graph Authoring の参照整合） |
+| 〃 | 〃 | GetEvent | 内部オンリー（Graph Authoring の参照整合、Guest Service のイベント名の取得） |
 | 〃 | `tolo.relation.v1.RelationAdminService` | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole、ListMemberships | 公開（管理 UI、ListMemberships はスタッフアプリも。関係参照は Tenant Management が実装） |
 | 〃 | 〃 | AcceptTenantInvitation | 公開（管理 UI。registration） |
 | 〃 | 〃 | AddTenantMember | 内部オンリー |
@@ -291,7 +291,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 
 ### token_use = service を要求（サービス間）
 
-Tenant.GetEvent（テナント文脈必須）、Relation.AddTenantMember、Graph 供給系（GetCurrentRevision／GetObservationPointMappings／GetGatePoints／GetDisplayNames／GetQrLocations／GetGuideMapLayout）、Observation の GetGuestSnapshot、Operation の RequestProposalDelivery／RecordFeedbackValues／ListStaffMessages（Guest Service の復旧時）、Notification.SendPush、Reference Aggregation の SubmitAnonymizedFeedback／GetReferenceValues、Observation.ReportMeasurements（Guest Service 由来）
+Tenant.GetEvent（テナントはクレームかリクエストの `tenant_id` で必須）、Relation.AddTenantMember、Graph 供給系（GetCurrentRevision／GetObservationPointMappings／GetGatePoints／GetDisplayNames／GetQrLocations／GetGuideMapLayout）、Observation の GetGuestSnapshot、Operation の RequestProposalDelivery／RecordFeedbackValues／ListStaffMessages（Guest Service の復旧時）、Notification.SendPush、Reference Aggregation の SubmitAnonymizedFeedback／GetReferenceValues、Observation.ReportMeasurements（Guest Service 由来）
 
 Flow.Optimize と Line.GuideQueues は Service Gateway を経由しないため本表にない（到達制御で呼び出し元を Observation に限る直接呼び出し。Flow Control、Line Control）
 
